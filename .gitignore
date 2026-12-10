@@ -1,0 +1,15 @@
+# Secrets (NEVER commit!)
+.blog-secret
+.env
+
+# Local plaintext sources & unencrypted preview (kept private on your machine)
+# If you use a GitHub Pro PRIVATE repo and want to sync Markdown sources, remove 'posts/' below.
+posts/
+dist/
+
+# Python / OS artifacts
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

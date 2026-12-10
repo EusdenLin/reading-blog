@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>深度譯文誌 · Reading Digest</title>
+  <!-- __WEB_HEAD__ -->
+  <script src="/*__TAILWIND_URL__*/"></script>
+  <style>
+    /* Standalone browser fallback ONLY when opened outside Antigravity */
+    body.standalone-light {
+      --background: #f3f1ec;
+      --content: #f3f1ec;
+      --card: #f8f6f2;
+      --sidebar: #ece9e2;
+      --border: #e2ddd3;
+      --card-border: #e2ddd3;
+      --foreground: #3a3733;
+      --muted-foreground: #7c776e;
+      --primary: #9e5c3e;
+      --primary-foreground: #faf8f5;
+      --accent: #eae5dc;
+      --link: #9e5c3e;
+      --chart-1: #9e5c3e;
+      --chart-2: #487568;
+      --chart-3: #8c6b45;
+      --chart-4: #5e6a8f;
+    }
+    body.standalone-dark {
+      --background: #17191c;
+      --content: #17191c;
+      --card: #1e2025;
+      --sidebar: #1a1c20;
+      --border: #2a2d34;
+      --card-border: #2a2d34;
+      --foreground: #bcc0c7;
+      --muted-foreground: #7a7f8a;
+      --primary: #c48e5e;
+      --primary-foreground: #17191c;
+      --accent: #252830;
+      --link: #cc9a6e;
+      --chart-1: #c48e5e;
+      --chart-2: #6ca392;
+      --chart-3: #b89468;
+      --chart-4: #8493bd;
+    }
+
+    /* Soft low-contrast reader paper moods (scoped strictly to #app when chosen by user) */
+    #app[data-paper="ivory"] {
+      --background: #f3f1ec;
+      --content: #f3f1ec;
+      --card: #f8f6f2;
+      --sidebar: #ece9e2;
+      --border: #e2ddd3;
+      --card-border: #e2ddd3;
+      --foreground: #3b3834;
+      --muted-foreground: #7d7870;
+      --primary: #9e5c3e;
+      --primary-foreground: #faf8f5;
+      --accent: #ebe6dd;
+      --link: #9e5c3e;
+      --chart-1: #9e5c3e;
+      --chart-2: #487568;
+      --chart-3: #8c6b45;
+      --chart-4: #5e6a8f;
+    }
+    #app[data-paper="sepia"] {
+      --background: #ece4d5;
+      --content: #ece4d5;
+      --card: #f2ebde;
+      --sidebar: #e4dac8;
+      --border: #dad0bd;
+      --card-border: #dad0bd;
+      --foreground: #463a2e;
+      --muted-foreground: #807160;
+      --primary: #8e5430;
+      --primary-foreground: #f8f3ea;
+      --accent: #e3d8c4;
+      --link: #8e5430;
+      --chart-1: #8e5430;
+      --chart-2: #4a6f5f;
+      --chart-3: #7f5f36;
+      --chart-4: #5a6380;
+    }
+    #app[data-paper="night"] {
+      --background: #17191c;
+      --content: #17191c;
+      --card: #1e2025;
+      --sidebar: #1a1c20;
+      --border: #2a2d34;
+      --card-border: #2a2d34;
+      --foreground: #b9bdc4;
+      --muted-foreground: #787d88;
+      --primary: #c48e5e;
+      --primary-foreground: #17191c;
+      --accent: #24272f;
+      --link: #cc9a6e;
+      --chart-1: #c48e5e;
+      --chart-2: #6ca392;
+      --chart-3: #b89468;
+      --chart-4: #8493bd;
+    }
+
+    /* Softened low-contrast computed tokens across ALL themes */
+    #app {
+      --ink-body: color-mix(in srgb, var(--foreground) 80%, var(--background));
+      --ink-strong: color-mix(in srgb, var(--foreground) 90%, var(--background));
+      --ink-soft: color-mix(in srgb, var(--muted-foreground) 86%, var(--background));
+      --line-soft: color-mix(in srgb, var(--border) 72%, transparent);
+      --surface-card: color-mix(in srgb, var(--card) 92%, var(--background));
+      --accent-soft: color-mix(in srgb, var(--primary) 82%, var(--muted-foreground));
+      color: var(--ink-body);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Hiragino Sans CNS", "Noto Sans CJK TC", "Segoe UI Variable", "Microsoft JhengHei UI", "Microsoft JhengHei", sans-serif;
+      font-feature-settings: "kern" 1;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Curated CJK + Latin Font Pairings (uses Noto Serif/Sans TC + Newsreader when online; native Apple/CJK offline) */
+    .font-editorial {
+      font-family: "Newsreader", "New York", "Iowan Old Style", Georgia, "Noto Serif TC", "Songti TC", "Hiragino Mincho ProN", "Noto Serif CJK TC", "PingFang TC", "Microsoft JhengHei UI", serif;
+    }
+    .font-reader-sans {
+      font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Hiragino Sans CNS", "Noto Sans CJK TC", "Segoe UI Variable", "Microsoft JhengHei UI", "Microsoft JhengHei", sans-serif;
+    }
+    .font-reader-serif {
+      font-family: "Newsreader", "Iowan Old Style", "New York", Georgia, "Noto Serif TC", "Songti TC", "Hiragino Mincho ProN", "Noto Serif CJK TC", "PingFang TC", "Microsoft JhengHei UI", serif;
+    }
+    .font-reader-rounded {
+      font-family: "SF Pro Rounded", "Hiragino Maru Gothic ProN", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei UI", ui-rounded, sans-serif;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Muted category accents */
+    .cat-tone-1 { --cat-color: color-mix(in srgb, var(--chart-1, var(--primary)) 78%, var(--muted-foreground)); }
+    .cat-tone-2 { --cat-color: color-mix(in srgb, var(--chart-2, var(--primary)) 78%, var(--muted-foreground)); }
+    .cat-tone-3 { --cat-color: color-mix(in srgb, var(--chart-3, var(--primary)) 78%, var(--muted-foreground)); }
+    .cat-tone-4 { --cat-color: color-mix(in srgb, var(--chart-4, var(--primary)) 78%, var(--muted-foreground)); }
+
+    .cat-pill {
+      color: var(--cat-color);
+      background: color-mix(in srgb, var(--cat-color) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--cat-color) 20%, transparent);
+    }
+    .cat-avatar {
+      color: var(--cat-color);
+      background: color-mix(in srgb, var(--cat-color) 10%, var(--surface-card));
+      border: 1px solid color-mix(in srgb, var(--cat-color) 22%, transparent);
+    }
+
+    .editorial-card {
+      background: var(--surface-card);
+      border: 1px solid var(--line-soft);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .editorial-card:hover {
+      border-color: color-mix(in srgb, var(--cat-color, var(--accent-soft)) 38%, var(--line-soft));
+      box-shadow: 0 6px 20px -12px rgba(0, 0, 0, 0.12);
+      transform: translateY(-1px);
+    }
+    .editorial-card:active {
+      transform: scale(0.993);
+    }
+    .featured-card {
+      background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--cat-color, var(--accent-soft)) 6%, var(--surface-card)) 0%,
+        var(--surface-card) 62%
+      );
+      border: 1px solid color-mix(in srgb, var(--cat-color, var(--accent-soft)) 24%, var(--line-soft));
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .sheet-animate {
+      animation: slideUp 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Refined, Soft-Contrast CJK Reader Typography */
+    .prose-reader {
+      font-size: var(--reader-font-size, 14.5px);
+      line-height: var(--reader-line-height, 1.92);
+      letter-spacing: 0.03em;
+      color: var(--ink-body);
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    .prose-reader h1 {
+      font-family: "Newsreader", "New York", "Iowan Old Style", Georgia, "Noto Serif TC", "Songti TC", "Hiragino Mincho ProN", "Noto Serif CJK TC", "PingFang TC", "Microsoft JhengHei UI", serif;
+      font-size: 1.26em;
+      font-weight: 700;
+      line-height: 1.42;
+      letter-spacing: 0.02em;
+      color: var(--ink-strong);
+      margin-top: 2.35em;
+      margin-bottom: 0.8em;
+      padding-bottom: 0.42em;
+      border-bottom: 1px solid var(--line-soft);
+      scroll-margin-top: 64px;
+      position: relative;
+    }
+    .prose-reader h1::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 34px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--accent-soft);
+    }
+    .prose-reader h2 {
+      font-family: "Newsreader", "New York", "Iowan Old Style", Georgia, "Noto Serif TC", "Songti TC", "Hiragino Mincho ProN", "Noto Serif CJK TC", "PingFang TC", "Microsoft JhengHei UI", serif;
+      font-size: 1.14em;
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: 0.02em;
+      color: var(--ink-strong);
+      margin-top: 2.1em;
+      margin-bottom: 0.68em;
+      padding-left: 0.68em;
+      border-left: 2.5px solid var(--accent-soft);
+      scroll-margin-top: 64px;
+    }
+    .prose-reader h3 {
+      font-size: 1.02em;
+      font-weight: 600;
+      line-height: 1.48;
+      color: var(--ink-strong);
+      margin-top: 1.65em;
+      margin-bottom: 0.5em;
+      scroll-margin-top: 64px;
+    }
+    .prose-reader p {
+      margin-top: 0;
+      margin-bottom: 1.25em;
+      text-align: justify;
+    }
+    .prose-reader ul, .prose-reader ol {
+      margin-top: 0.25em;
+      margin-bottom: 1.25em;
+      padding-left: 1.4em;
+    }
+    .prose-reader ul { list-style-type: disc; }
+    .prose-reader ol { list-style-type: decimal; }
+    .prose-reader li {
+      margin-bottom: 0.52em;
+      padding-left: 0.15em;
+    }
+    .prose-reader li::marker {
+      color: var(--accent-soft);
+      font-size: 0.9em;
+    }
+    .prose-reader blockquote {
+      position: relative;
+      margin: 1.5em 0;
+      padding: 0.9em 1.1em 0.9em 1.2em;
+      border-left: 2.5px solid var(--accent-soft);
+      background: color-mix(in srgb, var(--primary) 4%, var(--surface-card));
+      border-top: 1px solid var(--line-soft);
+      border-right: 1px solid var(--line-soft);
+      border-bottom: 1px solid var(--line-soft);
+      border-radius: 3px 12px 12px 3px;
+      color: var(--ink-body);
+      font-size: 0.94em;
+      line-height: 1.85;
+    }
+    .prose-reader blockquote.callout-note {
+      border-left-color: color-mix(in srgb, var(--chart-2, var(--primary)) 75%, var(--muted-foreground));
+      background: color-mix(in srgb, var(--chart-2, var(--primary)) 4%, var(--surface-card));
+      border-radius: 10px;
+    }
+    .prose-reader blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose-reader .editorial-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      margin: 2.2em 0;
+      color: var(--ink-soft);
+      opacity: 0.5;
+      font-size: 10px;
+      user-select: none;
+    }
+    .prose-reader .editorial-divider::before,
+    .prose-reader .editorial-divider::after {
+      content: "";
+      flex: 1;
+      max-width: 76px;
+      height: 1px;
+      background: var(--line-soft);
+    }
+
+    .prose-reader a {
+      color: color-mix(in srgb, var(--link) 86%, var(--ink-body));
+      text-decoration: underline;
+      text-underline-offset: 3.5px;
+      text-decoration-color: color-mix(in srgb, var(--link) 38%, transparent);
+      text-decoration-thickness: 1px;
+      transition: text-decoration-color 0.15s;
+    }
+    .prose-reader a:hover {
+      text-decoration-color: var(--link);
+    }
+    .prose-reader strong {
+      font-weight: 600;
+      color: var(--ink-strong);
+    }
+    .prose-reader code.inline-code {
+      font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84em;
+      letter-spacing: 0;
+      padding: 0.12em 0.38em;
+      border-radius: 5px;
+      background: color-mix(in srgb, var(--accent) 75%, transparent);
+      border: 1px solid var(--line-soft);
+      color: var(--ink-strong);
+      word-break: break-word;
+    }
+
+    .prose-reader .code-wrap {
+      margin: 1.5em 0;
+      border-radius: 12px;
+      border: 1px solid var(--line-soft);
+      background: var(--surface-card);
+      overflow: hidden;
+    }
+    .prose-reader .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.48rem 0.85rem;
+      border-bottom: 1px solid var(--line-soft);
+      background: color-mix(in srgb, var(--accent) 55%, var(--surface-card));
+      font-size: 11px;
+      letter-spacing: 0.02em;
+      color: var(--ink-soft);
+    }
+    .prose-reader pre {
+      margin: 0;
+      padding: 0.9rem 1.05rem;
+      overflow-x: auto;
+      font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82em;
+      letter-spacing: 0;
+      line-height: 1.68;
+      color: var(--ink-body);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .prose-reader .table-wrap {
+      margin: 1.6em 0;
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--line-soft);
+      background: var(--surface-card);
+      -webkit-overflow-scrolling: touch;
+    }
+    .prose-reader table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85em;
+      letter-spacing: 0.015em;
+      line-height: 1.6;
+      min-width: 320px;
+    }
+    .prose-reader th {
+      text-align: left;
+      font-weight: 600;
+      color: var(--ink-strong);
+      padding: 0.68rem 0.85rem;
+      background: color-mix(in srgb, var(--accent) 55%, var(--surface-card));
+      border-bottom: 1px solid var(--line-soft);
+      white-space: nowrap;
+      font-size: 0.92em;
+    }
+    .prose-reader td {
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid color-mix(in srgb, var(--line-soft) 70%, transparent);
+      color: var(--ink-body);
+      vertical-align: top;
+    }
+    .prose-reader tbody tr:nth-child(even) {
+      background: color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+    .prose-reader tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .flow-diagram {
+      margin: 1.6em 0;
+      padding: 1rem;
+      border-radius: 14px;
+      border: 1px solid var(--line-soft);
+      background: color-mix(in srgb, var(--accent) 24%, var(--surface-card));
+    }
+    .flow-node {
+      padding: 0.65rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid var(--line-soft);
+      background: var(--surface-card);
+      font-size: 0.84em;
+      line-height: 1.45;
+      text-align: center;
+      color: var(--ink-body);
+    }
+    .flow-node-accent {
+      border-color: color-mix(in srgb, var(--accent-soft) 45%, var(--line-soft));
+      background: color-mix(in srgb, var(--accent-soft) 8%, var(--surface-card));
+      color: var(--ink-strong);
+      font-weight: 600;
+    }
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-soft);
+      opacity: 0.65;
+      padding: 0.15rem 0;
+    }
+
+    .toc-item-active {
+      background: color-mix(in srgb, var(--accent-soft) 10%, transparent);
+      color: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .swatch-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(128, 128, 128, 0.3);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] antialiased m-0 p-0">
+  <div id="app" data-paper="auto" class="min-h-screen bg-[var(--background)] transition-colors duration-200">
+    <!-- Ultra-thin Reading Progress Hairline -->
+    <div id="progress-track" class="fixed top-0 left-0 right-0 h-[2.5px] z-50 bg-transparent hidden pointer-events-none">
+      <div id="progress-bar" class="h-full transition-[width] duration-100 rounded-r-full" style="width:0%; background:var(--accent-soft);"></div>
+    </div>
+
+    <!-- ==================== PRIVATE LOCK VIEW (AES-256-GCM) ==================== -->
+    <div id="view-lock" class="hidden min-h-screen flex items-center justify-center px-5 py-12">
+      <div class="w-full max-w-[360px] rounded-3xl p-6 sm:p-7 space-y-5" style="background:var(--surface-card); border:1px solid var(--line-soft);">
+        <div class="text-center space-y-1.5">
+          <div class="w-10 h-10 mx-auto rounded-2xl flex items-center justify-center mb-3" style="background:color-mix(in srgb, var(--accent-soft) 12%, var(--surface-card)); color:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent-soft) 24%, transparent);">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <div class="text-[10px] font-semibold tracking-[0.2em] uppercase" style="color:var(--accent-soft);">PRIVATE READING DIGEST</div>
+          <h1 class="font-editorial text-xl font-bold" style="color:var(--ink-strong);">深度譯文誌</h1>
+          <p class="text-xs leading-relaxed" style="color:var(--ink-soft);">私人專屬閱讀空間 · 內文採 AES-256 端對端加密</p>
+        </div>
+
+        <form id="lock-form" class="space-y-3.5">
+          <div class="relative">
+            <input id="lock-input" type="password" autocomplete="current-password" placeholder="請輸入閱讀通行碼"
+              class="w-full h-11 pl-4 pr-11 rounded-xl text-sm focus:outline-none transition"
+              style="border:1px solid var(--line-soft); background:var(--background); color:var(--ink-strong);" />
+            <button id="btn-toggle-pw" type="button" aria-label="顯示或隱藏通行碼"
+              class="absolute right-2.5 top-2.5 w-6 h-6 rounded-lg flex items-center justify-center" style="color:var(--ink-soft);">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+
+          <label class="flex items-center gap-2 text-xs cursor-pointer select-none" style="color:var(--ink-soft);">
+            <input id="lock-remember" type="checkbox" checked class="rounded" style="accent-color:var(--accent-soft);" />
+            <span>記住此裝置（下次開啟自動解鎖）</span>
+          </label>
+
+          <p id="lock-error" class="hidden text-xs font-medium text-center py-1.5 px-3 rounded-lg" style="background:color-mix(in srgb, #c2553a 12%, transparent); color:#b84a30;"></p>
+
+          <button id="btn-unlock" type="submit"
+            class="w-full h-11 rounded-xl text-xs font-semibold tracking-wider transition active:scale-[0.99]"
+            style="background:var(--accent-soft); color:var(--primary-foreground);">
+            解鎖閱讀
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== LIBRARY VIEW ==================== -->
+    <div id="view-library" class="hidden max-w-3xl mx-auto px-4 sm:px-6 pb-20">
+      <!-- Quiet Editorial Masthead -->
+      <header class="sticky top-0 z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 pt-3 pb-2.5 bg-[var(--background)]/92 backdrop-blur-md" style="border-bottom: 1px solid var(--line-soft);">
+        <div class="flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-semibold tracking-[0.18em] uppercase" style="color:var(--accent-soft);">READING DIGEST</span>
+              <span style="color:var(--line-soft);">·</span>
+              <span id="total-count-pill" class="text-[11px]" style="color:var(--ink-soft);"></span>
+            </div>
+            <h1 class="font-editorial text-lg sm:text-xl font-bold tracking-tight leading-snug mt-0.5 truncate" style="color:var(--ink-strong);">深度譯文誌</h1>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btn-toggle-search" type="button" aria-label="搜尋文章"
+              class="w-8 h-8 rounded-full flex items-center justify-center active:scale-95 transition"
+              style="border:1px solid var(--line-soft); background:var(--surface-card); color:var(--ink-body);">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </button>
+            <button id="btn-lib-settings" type="button" aria-label="閱讀器外觀設定"
+              class="h-8 px-2.5 rounded-full flex items-center justify-center text-[11px] font-semibold tracking-wide active:scale-95 transition"
+              style="border:1px solid var(--line-soft); background:var(--surface-card); color:var(--ink-body);">
+              Aa
+            </button>
+            <button id="btn-relock" type="button" aria-label="重新鎖定" title="重新鎖定"
+              class="hidden w-8 h-8 rounded-full flex items-center justify-center active:scale-95 transition"
+              style="border:1px solid var(--line-soft); background:var(--surface-card); color:var(--ink-soft);">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Expandable Search Input -->
+        <div id="search-box-wrap" class="hidden mt-2.5">
+          <div class="relative">
+            <input id="search-input" type="search" placeholder="搜尋標題、作者、主題標籤或內文..."
+              class="w-full h-9 pl-8 pr-8 rounded-full text-xs focus:outline-none transition"
+              style="border:1px solid var(--line-soft); background:var(--surface-card); color:var(--ink-strong);" />
+            <svg class="w-3.5 h-3.5 absolute left-3 top-2.5" style="color:var(--ink-soft);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <button id="btn-clear-search" type="button" class="hidden absolute right-2 top-2 w-5 h-5 rounded-full flex items-center justify-center text-[10px]" style="background:var(--accent); color:var(--ink-soft);">✕</button>
+          </div>
+        </div>
+
+        <!-- Category Pill Rail -->
+        <div id="category-rail" class="flex items-center gap-1.5 mt-2.5 overflow-x-auto no-scrollbar whitespace-nowrap pb-0.5"></div>
+      </header>
+
+      <!-- Continue Reading Ribbon -->
+      <section id="continue-banner" class="hidden mt-4"></section>
+
+      <!-- Featured Lead Story -->
+      <section id="featured-slot" class="hidden mt-4"></section>
+
+      <!-- Section Heading -->
+      <div id="list-header" class="hidden mt-6 mb-2.5 flex items-center justify-between text-[11px]" style="color:var(--ink-soft);">
+        <span class="font-semibold tracking-[0.12em] uppercase">更多精選譯文</span>
+        <span id="list-count-label"></span>
+      </div>
+
+      <!-- Article Grid -->
+      <main id="article-list" class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3.5"></main>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden py-16 text-center">
+        <div class="text-lg mb-1.5 opacity-35">✦</div>
+        <p class="text-xs" style="color:var(--ink-soft);">找不到符合條件的文章。</p>
+        <button id="btn-reset-filters" type="button" class="mt-3 px-3.5 py-1.5 rounded-full text-xs font-medium transition" style="border:1px solid var(--line-soft); background:var(--surface-card); color:var(--ink-body);">顯示全部文章</button>
+      </div>
+
+      <footer class="mt-12 pt-5 flex flex-wrap items-center justify-between gap-2 text-[11px]" style="border-top:1px solid var(--line-soft); color:var(--ink-soft);">
+        <span id="build-meta">/*__BUILD_META__*/</span>
+        <span id="read-stats"></span>
+      </footer>
+    </div>
+
+    <!-- ==================== READER VIEW ==================== -->
+    <div id="view-reader" class="hidden min-h-screen">
+      <nav class="sticky top-0 z-30 px-3 sm:px-5 bg-[var(--background)]/92 backdrop-blur-md flex items-center justify-between gap-2" style="height:48px; border-bottom:1px solid var(--line-soft);">
+        <button id="btn-back" type="button"
+          class="flex items-center gap-1 px-2 py-1 -ml-1 rounded-full text-xs font-medium hover:bg-[var(--accent)] active:scale-95 transition shrink-0"
+          style="color:var(--ink-body);">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span>書庫</span>
+        </button>
+
+        <div class="min-w-0 flex-1 flex flex-col items-center justify-center px-1">
+          <div id="reader-sticky-title" class="text-xs font-semibold truncate max-w-full opacity-0 transition-opacity duration-200" style="color:var(--ink-strong);"></div>
+        </div>
+
+        <div class="flex items-center gap-0.5 shrink-0">
+          <span id="reader-pct-pill" class="hidden sm:inline-block text-[11px] font-mono tabular-nums mr-1.5" style="color:var(--ink-soft);">0%</span>
+          <button id="btn-toc" type="button" aria-label="章節目錄"
+            class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[var(--accent)] active:scale-95 transition" style="color:var(--ink-body);">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          </button>
+          <button id="btn-reader-settings" type="button" aria-label="閱讀器設定"
+            class="h-8 px-2 rounded-full flex items-center justify-center text-[11px] font-semibold hover:bg-[var(--accent)] active:scale-95 transition" style="color:var(--ink-body);">
+            Aa
+          </button>
+          <button id="btn-bookmark" type="button" aria-label="收藏文章"
+            class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[var(--accent)] active:scale-95 transition" style="color:var(--ink-soft);">
+            <svg id="icon-bookmark" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          </button>
+        </div>
+      </nav>
+
+      <article class="max-w-[640px] mx-auto px-5 sm:px-7 pt-6 sm:pt-9 pb-24">
+        <header id="reader-hero" class="pb-6 mb-7" style="border-bottom:1px solid var(--line-soft);"></header>
+        <div id="reader-body" class="prose-reader font-reader-serif"></div>
+        <div id="reader-footer" class="mt-12 pt-6 space-y-5" style="border-top:1px solid var(--line-soft);"></div>
+      </article>
+
+      <button id="btn-float-top" type="button" aria-label="回到頂部"
+        class="hidden fixed bottom-5 right-4 sm:right-6 z-30 w-9 h-9 rounded-full backdrop-blur shadow-md flex items-center justify-center active:scale-90 transition"
+        style="border:1px solid var(--line-soft); background:color-mix(in srgb, var(--surface-card) 92%, transparent); color:var(--ink-body);">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+      </button>
+    </div>
+
+    <!-- MODAL BACKDROP -->
+    <div id="sheet-backdrop" class="hidden fixed inset-0 z-40 bg-black/35 backdrop-blur-[2px] transition-opacity"></div>
+
+    <!-- TOC DRAWER / BOTTOM SHEET -->
+    <aside id="toc-sheet" class="hidden sheet-animate fixed inset-x-0 bottom-0 sm:inset-y-0 sm:left-auto sm:right-0 sm:w-80 z-50 rounded-t-3xl sm:rounded-none max-h-[75vh] sm:max-h-none flex flex-col shadow-2xl" style="background:var(--surface-card); border-top:1px solid var(--line-soft); border-left:1px solid var(--line-soft);">
+      <div class="sm:hidden flex justify-center pt-2.5 pb-1">
+        <div class="w-9 h-1 rounded-full" style="background:var(--line-soft);"></div>
+      </div>
+      <div class="px-5 py-3 flex items-center justify-between shrink-0" style="border-bottom:1px solid var(--line-soft);">
+        <div>
+          <div class="text-xs font-bold" style="color:var(--ink-strong);">章節目錄</div>
+          <div id="toc-subtitle" class="text-[11px] mt-0.5" style="color:var(--ink-soft);"></div>
+        </div>
+        <button id="btn-close-toc" type="button" class="w-7 h-7 rounded-full flex items-center justify-center text-xs hover:bg-[var(--accent)]" style="color:var(--ink-soft);">✕</button>
+      </div>
+      <div id="toc-list" class="p-3 overflow-y-auto space-y-0.5 text-xs"></div>
+    </aside>
+
+    <!-- TYPOGRAPHY & PAPER MOOD SETTINGS SHEET -->
+    <aside id="settings-sheet" class="hidden sheet-animate fixed inset-x-0 bottom-0 sm:left-auto sm:right-5 sm:bottom-auto sm:top-14 sm:w-[330px] z-50 rounded-t-3xl sm:rounded-2xl p-5 shadow-2xl space-y-4" style="background:var(--surface-card); border:1px solid var(--line-soft);">
+      <div class="sm:hidden flex justify-center -mt-2 mb-1">
+        <div class="w-9 h-1 rounded-full" style="background:var(--line-soft);"></div>
+      </div>
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold" style="color:var(--ink-strong);">閱讀器排版與柔和色調</span>
+          <p class="text-[11px] mt-0.5" style="color:var(--ink-soft);">偏好將自動儲存於此裝置</p>
+        </div>
+        <button id="btn-close-settings" type="button" class="w-7 h-7 rounded-full flex items-center justify-center text-xs hover:bg-[var(--accent)]" style="color:var(--ink-soft);">✕</button>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between text-[11px]" style="color:var(--ink-soft);">
+          <span>字體大小</span>
+          <span id="lbl-font-size" class="font-mono font-semibold" style="color:var(--ink-strong);">14.5px</span>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button data-set-size="13.5" class="pref-btn py-1.5 rounded-xl border text-xs font-medium transition">極小</button>
+          <button data-set-size="14.5" class="pref-btn py-1.5 rounded-xl border text-xs font-medium transition">標準</button>
+          <button data-set-size="15.5" class="pref-btn py-1.5 rounded-xl border text-xs font-medium transition">稍大</button>
+          <button data-set-size="17" class="pref-btn py-1.5 rounded-xl border text-xs font-medium transition">大</button>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="text-[11px]" style="color:var(--ink-soft);">字體風格</div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button data-set-font="sans" class="pref-btn py-2 px-2 rounded-xl border text-xs font-medium font-reader-sans transition">現代黑體</button>
+          <button data-set-font="serif" class="pref-btn py-2 px-2 rounded-xl border text-xs font-medium font-reader-serif transition">人文宋明</button>
+          <button data-set-font="rounded" class="pref-btn py-2 px-2 rounded-xl border text-xs font-medium font-reader-rounded transition">溫潤圓體</button>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="text-[11px]" style="color:var(--ink-soft);">閱讀行距</div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button data-set-lh="1.75" class="pref-btn py-1.5 rounded-xl border text-xs font-medium transition">緊湊</button>
+          <button data-set-lh="1.92" class="pref-btn py-1.5 rounded-xl border text-xs font-medium transition">舒適</button>
+          <button data-set-lh="2.12" class="pref-btn py-1.5 rounded-xl border text-xs font-medium transition">寬鬆</button>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="text-[11px]" style="color:var(--ink-soft);">柔和背景色調</div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button data-set-paper="auto" class="pref-btn py-2 px-2.5 rounded-xl border text-xs font-medium flex items-center gap-2 transition">
+            <span class="swatch-dot" style="background:linear-gradient(135deg, #f3f1ec 50%, #1c1e23 50%);"></span>
+            <span>跟隨系統</span>
+          </button>
+          <button data-set-paper="ivory" class="pref-btn py-2 px-2.5 rounded-xl border text-xs font-medium flex items-center gap-2 transition">
+            <span class="swatch-dot" style="background:#f3f1ec;"></span>
+            <span>柔霧米白</span>
+          </button>
+          <button data-set-paper="sepia" class="pref-btn py-2 px-2.5 rounded-xl border text-xs font-medium flex items-center gap-2 transition">
+            <span class="swatch-dot" style="background:#ece4d5;"></span>
+            <span>暖茶護眼</span>
+          </button>
+          <button data-set-paper="night" class="pref-btn py-2 px-2.5 rounded-xl border text-xs font-medium flex items-center gap-2 transition">
+            <span class="swatch-dot" style="background:#17191c;"></span>
+            <span>深夜柔墨</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- EMBEDDED ARTICLES PAYLOAD (plaintext array OR encrypted AES-256-GCM envelope) -->
+  <script id="articles-data" type="application/json">/*__ARTICLES_JSON__*/</script>
+
+  <script>
+    (function () {
+      // 1. Standalone browser fallback detection
+      function syncStandaloneTheme() {
+        const hasHostBg = getComputedStyle(document.documentElement).getPropertyValue('--background').trim();
+        if (!hasHostBg) {
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.body.classList.toggle('standalone-dark', prefersDark);
+          document.body.classList.toggle('standalone-light', !prefersDark);
+        }
+      }
+      syncStandaloneTheme();
+      if (window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncStandaloneTheme);
+      }
+
+      // 2. Web Crypto AES-256-GCM Decryption Helper (PBKDF2-HMAC-SHA256)
+      function b64ToBytes(b64) {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes;
+      }
+
+      async function decryptEnvelope(env, passphrase) {
+        if (!window.crypto || !window.crypto.subtle) {
+          throw new Error('CRYPTO_UNAVAILABLE');
+        }
+        const enc = new TextEncoder();
+        const keyMaterial = await window.crypto.subtle.importKey(
+          'raw',
+          enc.encode(passphrase),
+          'PBKDF2',
+          false,
+          ['deriveKey']
+        );
+        const key = await window.crypto.subtle.deriveKey(
+          {
+            name: 'PBKDF2',
+            salt: b64ToBytes(env.salt),
+            iterations: env.iterations || 250000,
+            hash: 'SHA-256'
+          },
+          keyMaterial,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['decrypt']
+        );
+        const plainBuf = await window.crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv: b64ToBytes(env.iv) },
+          key,
+          b64ToBytes(env.ct)
+        );
+        return JSON.parse(new TextDecoder().decode(plainBuf));
+      }
+
+      // 3. Parse payload
+      let RAW_PAYLOAD = [];
+      let ARTICLES = [];
+      let IS_ENCRYPTED = false;
+      try {
+        const raw = document.getElementById('articles-data').textContent.trim();
+        if (raw && !raw.startsWith('/*')) RAW_PAYLOAD = JSON.parse(raw);
+      } catch (e) {
+        console.error('Failed to parse articles payload', e);
+      }
+      if (RAW_PAYLOAD && !Array.isArray(RAW_PAYLOAD) && RAW_PAYLOAD.encrypted) {
+        IS_ENCRYPTED = true;
+      } else if (Array.isArray(RAW_PAYLOAD)) {
+        ARTICLES = RAW_PAYLOAD;
+      }
+
+      function getCategoryTone(cat) {
+        if (cat === 'AI Agent') return 'cat-tone-1';
+        if (cat === '寫作與敘事') return 'cat-tone-2';
+        if (cat === '投資理財') return 'cat-tone-3';
+        return 'cat-tone-4';
+      }
+
+      function formatCharCount(body) {
+        const len = (body || '').replace(/\s+/g, '').length;
+        if (len >= 10000) return (len / 10000).toFixed(1) + ' 萬字';
+        return len.toLocaleString() + ' 字';
+      }
+
+      // 4. Persistent state
+      const STORAGE_KEY = 'agy_reading_digest_v3';
+      const PASS_KEY = 'agy_reading_digest_pass_v1';
+      function loadState() {
+        try {
+          const s3 = localStorage.getItem(STORAGE_KEY);
+          if (s3) return JSON.parse(s3);
+          const legacy = localStorage.getItem('agy_reading_digest_v2') || localStorage.getItem('agy_reading_digest_v1');
+          if (legacy) {
+            const parsed = JSON.parse(legacy);
+            return { bookmarks: parsed.bookmarks || {}, progress: parsed.progress || {}, lastReadId: parsed.lastReadId || null };
+          }
+          return {};
+        } catch (_) { return {}; }
+      }
+      function saveState(st) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (_) {}
+      }
+      function getSavedPass() {
+        try { return localStorage.getItem(PASS_KEY) || ''; } catch (_) { return ''; }
+      }
+      function setSavedPass(p) {
+        try { if (p) localStorage.setItem(PASS_KEY, p); else localStorage.removeItem(PASS_KEY); } catch (_) {}
+      }
+
+      const persisted = loadState();
+      const state = {
+        view: 'library',
+        activeId: null,
+        category: '全部',
+        search: '',
+        libraryScrollY: 0,
+        prefs: Object.assign({ size: 14.5, font: 'serif', lh: 1.92, paper: 'auto' }, persisted.prefs || {}),
+        bookmarks: persisted.bookmarks || {},
+        progress: persisted.progress || {},
+        lastReadId: persisted.lastReadId || null
+      };
+
+      function persist() {
+        saveState({
+          prefs: state.prefs,
+          bookmarks: state.bookmarks,
+          progress: state.progress,
+          lastReadId: state.lastReadId
+        });
+      }
+
+      // 5. DOM References
+      const appEl = document.getElementById('app');
+      const viewLock = document.getElementById('view-lock');
+      const lockForm = document.getElementById('lock-form');
+      const lockInput = document.getElementById('lock-input');
+      const lockRemember = document.getElementById('lock-remember');
+      const lockError = document.getElementById('lock-error');
+      const btnUnlock = document.getElementById('btn-unlock');
+      const btnTogglePw = document.getElementById('btn-toggle-pw');
+      const btnRelock = document.getElementById('btn-relock');
+      const viewLibrary = document.getElementById('view-library');
+      const viewReader = document.getElementById('view-reader');
+      const progressTrack = document.getElementById('progress-track');
+      const progressBar = document.getElementById('progress-bar');
+      const categoryRail = document.getElementById('category-rail');
+      const featuredSlot = document.getElementById('featured-slot');
+      const listHeader = document.getElementById('list-header');
+      const listCountLabel = document.getElementById('list-count-label');
+      const articleList = document.getElementById('article-list');
+      const emptyState = document.getElementById('empty-state');
+      const continueBanner = document.getElementById('continue-banner');
+      const totalCountPill = document.getElementById('total-count-pill');
+      const readStats = document.getElementById('read-stats');
+      const searchBoxWrap = document.getElementById('search-box-wrap');
+      const searchInput = document.getElementById('search-input');
+      const btnClearSearch = document.getElementById('btn-clear-search');
+      const readerHero = document.getElementById('reader-hero');
+      const readerBody = document.getElementById('reader-body');
+      const readerFooter = document.getElementById('reader-footer');
+      const readerStickyTitle = document.getElementById('reader-sticky-title');
+      const readerPctPill = document.getElementById('reader-pct-pill');
+      const btnFloatTop = document.getElementById('btn-float-top');
+      const btnBookmark = document.getElementById('btn-bookmark');
+      const iconBookmark = document.getElementById('icon-bookmark');
+      const sheetBackdrop = document.getElementById('sheet-backdrop');
+      const tocSheet = document.getElementById('toc-sheet');
+      const tocList = document.getElementById('toc-list');
+      const tocSubtitle = document.getElementById('toc-subtitle');
+      const settingsSheet = document.getElementById('settings-sheet');
+      const lblFontSize = document.getElementById('lbl-font-size');
+
+      function applyPrefs() {
+        appEl.setAttribute('data-paper', state.prefs.paper);
+        readerBody.style.setProperty('--reader-font-size', state.prefs.size + 'px');
+        readerBody.style.setProperty('--reader-line-height', String(state.prefs.lh));
+        readerBody.classList.remove('font-reader-sans', 'font-reader-serif', 'font-reader-rounded');
+        const fontCls = state.prefs.font === 'serif' ? 'font-reader-serif' : state.prefs.font === 'rounded' ? 'font-reader-rounded' : 'font-reader-sans';
+        readerBody.classList.add(fontCls);
+        lblFontSize.textContent = state.prefs.size + 'px';
+
+        const stylePref = (sel, isActiveFn) => {
+          document.querySelectorAll(sel).forEach(b => {
+            const active = isActiveFn(b);
+            b.style.borderColor = active ? 'var(--accent-soft)' : 'var(--line-soft)';
+            b.style.background = active ? 'color-mix(in srgb, var(--accent-soft) 10%, var(--surface-card))' : 'transparent';
+            b.style.color = active ? 'var(--accent-soft)' : 'var(--ink-body)';
+          });
+        };
+        stylePref('[data-set-size]', b => Math.abs(Number(b.getAttribute('data-set-size')) - Number(state.prefs.size)) < 0.05);
+        stylePref('[data-set-font]', b => b.getAttribute('data-set-font') === state.prefs.font);
+        stylePref('[data-set-lh]', b => Math.abs(Number(b.getAttribute('data-set-lh')) - Number(state.prefs.lh)) < 0.06);
+        stylePref('[data-set-paper]', b => b.getAttribute('data-set-paper') === state.prefs.paper);
+      }
+
+      // 6. Markdown + Editorial Components Renderer
+      function escHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function renderInline(text) {
+        const codes = [];
+        let out = text.replace(/`([^`]+)`/g, (_, code) => {
+          codes.push('<code class="inline-code">' + escHtml(code) + '</code>');
+          return '\x00CODE' + (codes.length - 1) + '\x00';
+        });
+        out = escHtml(out);
+        out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+          '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+        out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        out = out.replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>');
+        out = out.replace(/\x00CODE(\d+)\x00/g, (_, idx) => codes[Number(idx)]);
+        return out;
+      }
+
+      function renderMermaidFlow(src) {
+        const nodes = {};
+        const edges = [];
+        const lines = src.split('\n').map(l => l.trim()).filter(Boolean);
+        const dirLine = lines[0] || '';
+        const isFanIn = /flowchart\s+BT/i.test(dirLine);
+
+        const nodePattern = /([A-Za-z0-9_]+)\s*\["([^"]+)"\]/g;
+        for (let i = 1; i < lines.length; i++) {
+          const line = lines[i];
+          let m;
+          while ((m = nodePattern.exec(line)) !== null) {
+            nodes[m[1]] = m[2].replace(/<br\s*\/?>/gi, '\n');
+          }
+          const edgeMatch = line.match(/^([A-Za-z0-9_]+)(?:\["[^"]+"\])?\s*(?:-->|--\s*"([^"]+)"\s*-->)\s*([A-Za-z0-9_]+)/);
+          if (edgeMatch) {
+            edges.push({ from: edgeMatch[1], label: edgeMatch[2] || '', to: edgeMatch[3] });
+          }
+        }
+
+        const keys = Object.keys(nodes);
+        if (!keys.length) return '<div class="code-wrap"><pre>' + escHtml(src) + '</pre></div>';
+
+        const inDeg = {}, outDeg = {};
+        keys.forEach(k => { inDeg[k] = 0; outDeg[k] = 0; });
+        edges.forEach(e => {
+          outDeg[e.from] = (outDeg[e.from] || 0) + 1;
+          inDeg[e.to] = (inDeg[e.to] || 0) + 1;
+        });
+
+        const arrowDown = '<div class="flow-arrow"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></div>';
+        const arrowUp = '<div class="flow-arrow"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></div>';
+
+        const renderNodeBox = (k, accent, stepNum) => {
+          const parts = (nodes[k] || k).split('\n');
+          const title = escHtml(parts[0] || '');
+          const sub = parts.slice(1).map(p => '<div class="text-[11px] mt-0.5" style="color:var(--ink-soft);">' + escHtml(p) + '</div>').join('');
+          const badge = stepNum ? '<span class="inline-block mr-1 text-[10px] font-mono font-semibold" style="color:var(--accent-soft);">0' + stepNum + '</span>' : '';
+          return '<div class="flow-node' + (accent ? ' flow-node-accent' : '') + '"><div class="font-semibold">' + badge + title + '</div>' + sub + '</div>';
+        };
+
+        if (isFanIn) {
+          const hub = keys.find(k => inDeg[k] > 1) || keys[keys.length - 1];
+          const leaves = keys.filter(k => k !== hub);
+          return '<div class="flow-diagram space-y-2">' +
+            renderNodeBox(hub, true) + arrowUp +
+            '<div class="grid grid-cols-2 sm:grid-cols-5 gap-2">' +
+            leaves.map(k => renderNodeBox(k, false)).join('') +
+            '</div></div>';
+        }
+
+        const hubOut = keys.find(k => outDeg[k] > 1);
+        if (hubOut) {
+          const children = edges.filter(e => e.from === hubOut).map(e => e.to);
+          const afterChildren = [...new Set(edges.filter(e => children.includes(e.from)).map(e => e.to))];
+          const rest = [];
+          let cur = afterChildren[0];
+          const visited = new Set([hubOut, ...children]);
+          while (cur && !visited.has(cur)) {
+            visited.add(cur);
+            rest.push(cur);
+            const nxt = edges.find(e => e.from === cur);
+            cur = nxt ? nxt.to : null;
+          }
+          const colCls = children.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3';
+          let html = '<div class="flow-diagram space-y-1.5">';
+          html += renderNodeBox(hubOut, false) + arrowDown;
+          html += '<div class="grid grid-cols-1 ' + colCls + ' gap-2">' + children.map(c => renderNodeBox(c, false)).join('') + '</div>';
+          rest.forEach((r, idx) => {
+            html += arrowDown + renderNodeBox(r, idx === rest.length - 1);
+          });
+          html += '</div>';
+          return html;
+        }
+
+        const ordered = [];
+        const seen = new Set();
+        keys.forEach(k => { if (!seen.has(k)) { seen.add(k); ordered.push(k); } });
+        const loopEdge = edges.find(e => ordered.indexOf(e.to) < ordered.indexOf(e.from));
+
+        let html = '<div class="flow-diagram space-y-1">';
+        ordered.forEach((k, idx) => {
+          html += renderNodeBox(k, idx === ordered.length - 1, idx + 1);
+          if (idx < ordered.length - 1) html += arrowDown;
+        });
+        if (loopEdge) {
+          const lbl = loopEdge.label ? '↺ ' + escHtml(loopEdge.label) : '↺ 每日循環持續進化';
+          html += '<div class="pt-1.5 flex justify-center"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium" style="background:var(--surface-card); border:1px solid var(--line-soft); color:var(--accent-soft);">' + lbl + '</span></div>';
+        }
+        html += '</div>';
+        return html;
+      }
+
+      let codeBlockSeq = 0;
+      function renderMarkdown(md) {
+        const lines = md.replace(/\r\n/g, '\n').split('\n');
+        const html = [];
+        const toc = [];
+        let i = 0;
+
+        function isTableStart(idx) {
+          if (idx + 1 >= lines.length) return false;
+          const a = lines[idx].trim();
+          const b = lines[idx + 1].trim();
+          return a.includes('|') && /^\|?[\s:-]+\|[\s|:-]+$/.test(b);
+        }
+
+        while (i < lines.length) {
+          const line = lines[i];
+          const trimmed = line.trim();
+          if (!trimmed) { i++; continue; }
+
+          if (trimmed.startsWith('```')) {
+            const lang = trimmed.slice(3).trim();
+            const buf = [];
+            i++;
+            while (i < lines.length && !lines[i].trim().startsWith('```')) {
+              buf.push(lines[i]);
+              i++;
+            }
+            if (i < lines.length) i++;
+            const codeText = buf.join('\n');
+            if (lang.toLowerCase() === 'mermaid') {
+              html.push(renderMermaidFlow(codeText));
+            } else {
+              const cid = 'code-blk-' + (++codeBlockSeq);
+              const label = lang === 'text' || !lang ? 'Prompt / 實用範本' : lang.toUpperCase();
+              html.push(
+                '<div class="code-wrap">' +
+                  '<div class="code-header">' +
+                    '<span class="font-medium flex items-center gap-1.5">' +
+                      '<svg class="w-3 h-3" style="color:var(--accent-soft);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>' +
+                      '<span>' + escHtml(label) + '</span>' +
+                    '</span>' +
+                    '<button type="button" data-copy-target="' + cid + '" class="copy-code-btn px-2 py-0.5 rounded-full text-[11px] font-medium active:scale-95 transition" style="border:1px solid var(--line-soft); background:var(--surface-card); color:var(--ink-body);">複製</button>' +
+                  '</div>' +
+                  '<pre id="' + cid + '">' + escHtml(codeText) + '</pre>' +
+                '</div>'
+              );
+            }
+            continue;
+          }
+
+          if (/^---+$/.test(trimmed) || /^\*\*\*+$/.test(trimmed)) {
+            html.push('<div class="editorial-divider">✦</div>');
+            i++;
+            continue;
+          }
+
+          const hMatch = trimmed.match(/^(#{1,3})\s+(.+)$/);
+          if (hMatch) {
+            const level = hMatch[1].length;
+            const rawText = hMatch[2].trim();
+            const hid = 'sec-' + (toc.length + 1);
+            toc.push({ id: hid, level, text: rawText.replace(/\*\*/g, '').replace(/`/g, '') });
+            html.push('<h' + level + ' id="' + hid + '">' + renderInline(rawText) + '</h' + level + '>');
+            i++;
+            continue;
+          }
+
+          if (isTableStart(i)) {
+            const splitRow = r => r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+            const headers = splitRow(lines[i]);
+            const aligns = splitRow(lines[i + 1]).map(c => {
+              if (c.startsWith(':') && c.endsWith(':')) return 'center';
+              if (c.endsWith(':')) return 'right';
+              return 'left';
+            });
+            i += 2;
+            const rows = [];
+            while (i < lines.length && lines[i].trim().includes('|') && lines[i].trim() !== '') {
+              rows.push(splitRow(lines[i]));
+              i++;
+            }
+            let tbl = '<div class="table-wrap"><table><thead><tr>';
+            headers.forEach((h, idx) => {
+              tbl += '<th style="text-align:' + (aligns[idx] || 'left') + '">' + renderInline(h) + '</th>';
+            });
+            tbl += '</tr></thead><tbody>';
+            rows.forEach(r => {
+              tbl += '<tr>';
+              headers.forEach((_, idx) => {
+                tbl += '<td style="text-align:' + (aligns[idx] || 'left') + '">' + renderInline(r[idx] || '') + '</td>';
+              });
+              tbl += '</tr>';
+            });
+            tbl += '</tbody></table></div>';
+            html.push(tbl);
+            continue;
+          }
+
+          if (trimmed.startsWith('>')) {
+            const qLines = [];
+            while (i < lines.length && lines[i].trim().startsWith('>')) {
+              qLines.push(lines[i].trim().replace(/^>\s?/, ''));
+              i++;
+            }
+            const first = qLines[0] || '';
+            const isNote = /^\*\*(?:資深投資人備註|新手起步路徑|圖示|圖表|圖解|核心紀律|小秘訣|注意)/.test(first) || /^\*(?:Alex|資料來源|從投資組合|原文末尾)/.test(first);
+            const qHtml = qLines.map(ql => {
+              if (!ql) return '';
+              if (/^[*•-]\s+/.test(ql)) return '<div class="pl-3.5 relative before:content-[\'•\'] before:absolute before:left-0">' + renderInline(ql.replace(/^[*•-]\s+/, '')) + '</div>';
+              return '<p>' + renderInline(ql) + '</p>';
+            }).join('');
+            html.push('<blockquote' + (isNote ? ' class="callout-note"' : '') + '>' + qHtml + '</blockquote>');
+            continue;
+          }
+
+          if (/^(\*|-)\s+/.test(trimmed) || /^\d+\.\s+/.test(trimmed)) {
+            const isOrdered = /^\d+\.\s+/.test(trimmed);
+            const tag = isOrdered ? 'ol' : 'ul';
+            const items = [];
+            while (i < lines.length) {
+              const cur = lines[i];
+              const ct = cur.trim();
+              if (!ct) break;
+              const isItem = isOrdered ? /^\d+\.\s+/.test(ct) : /^(\*|-)\s+/.test(ct);
+              if (isItem && !/^\s{2,}/.test(cur)) {
+                items.push([ct.replace(isOrdered ? /^\d+\.\s+/ : /^(\*|-)\s+/, '')]);
+                i++;
+              } else if (/^\s{2,}/.test(cur) && items.length) {
+                items[items.length - 1].push(ct);
+                i++;
+              } else {
+                break;
+              }
+            }
+            const liHtml = items.map(parts => {
+              const main = renderInline(parts[0]);
+              const sub = parts.slice(1).map(p => '<div class="mt-1 text-[0.94em]" style="color:var(--ink-soft);">' + renderInline(p.replace(/^(\*|-)\s+/, '• ')) + '</div>').join('');
+              return '<li>' + main + sub + '</li>';
+            }).join('');
+            html.push('<' + tag + '>' + liHtml + '</' + tag + '>');
+            continue;
+          }
+
+          const pLines = [];
+          while (i < lines.length) {
+            const ct = lines[i].trim();
+            if (!ct || ct.startsWith('#') || ct.startsWith('>') || ct.startsWith('```') || /^---+$/.test(ct) || /^(\*|-)\s+/.test(ct) || /^\d+\.\s+/.test(ct) || isTableStart(i)) {
+              break;
+            }
+            pLines.push(ct);
+            i++;
+          }
+          if (pLines.length) {
+            html.push('<p>' + renderInline(pLines.join(' ')) + '</p>');
+          } else {
+            i++;
+          }
+        }
+
+        return { html: html.join('\n'), toc };
+      }
+
+      // 7. Render Library View
+      function getCategories() {
+        const counts = { '全部': ARTICLES.length, '未讀': 0, '已收藏': 0 };
+        ARTICLES.forEach(a => {
+          counts[a.category] = (counts[a.category] || 0) + 1;
+          if (state.bookmarks[a.id]) counts['已收藏']++;
+          if (!(state.progress[a.id] && state.progress[a.id].done)) counts['未讀']++;
+        });
+        const order = ['全部', 'AI Agent', '寫作與敘事', '投資理財', '已收藏', '未讀'];
+        const extra = Object.keys(counts).filter(k => !order.includes(k));
+        return [...order.filter(k => counts[k] !== undefined && (k !== '已收藏' || counts[k] > 0) && (k !== '未讀' || counts[k] < ARTICLES.length)), ...extra]
+          .map(k => ({ name: k, count: counts[k] }));
+      }
+
+      function getFilteredArticles() {
+        const q = state.search.trim().toLowerCase();
+        return ARTICLES.filter(a => {
+          if (state.category === '已收藏' && !state.bookmarks[a.id]) return false;
+          if (state.category === '未讀' && state.progress[a.id] && state.progress[a.id].done) return false;
+          if (!['全部', '已收藏', '未讀'].includes(state.category) && a.category !== state.category) return false;
+          if (!q) return true;
+          const hay = (a.title + ' ' + a.subtitle + ' ' + a.author + ' ' + a.summary + ' ' + (a.tags || []).join(' ') + ' ' + a.body).toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderCard(a, isFeatured) {
+        const p = state.progress[a.id];
+        const isBookmarked = !!state.bookmarks[a.id];
+        const tone = getCategoryTone(a.category);
+        const initials = a.author.split(/\s+/).map(s => s[0]).join('').slice(0, 2).toUpperCase();
+        const pct = p ? (p.done ? 100 : (p.pct || 0)) : 0;
+
+        let statusBadge = '<span class="text-[11px]" style="color:var(--ink-soft);">' + a.readTime + ' 分鐘 · ' + formatCharCount(a.body) + '</span>';
+        if (p && p.done) {
+          statusBadge = '<span class="inline-flex items-center gap-1 text-[11px] font-medium" style="color:var(--accent-soft);">✓ 已讀完</span>';
+        } else if (pct > 3) {
+          statusBadge = '<span class="inline-flex items-center gap-1 text-[11px] font-medium" style="color:var(--accent-soft);">閱讀中 ' + pct + '% <span style="color:var(--ink-soft); font-weight:400;">· ' + a.readTime + ' 分鐘</span></span>';
+        }
+
+        const progressStrip = pct > 3
+          ? '<div class="h-[2.5px] w-full rounded-full overflow-hidden mt-3" style="background:var(--accent);"><div class="h-full rounded-full" style="width:' + pct + '%; background:var(--accent-soft);"></div></div>'
+          : '';
+
+        if (isFeatured) {
+          return (
+            '<div class="' + tone + ' editorial-card featured-card rounded-2xl p-4 sm:p-5 cursor-pointer" data-card-id="' + escHtml(a.id) + '">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<div class="flex items-center gap-2">' +
+                  '<span class="cat-pill px-2 py-0.5 rounded-full text-[11px] font-medium">' + escHtml(a.category) + '</span>' +
+                  '<span class="text-[10px] font-semibold tracking-[0.14em] uppercase" style="color:var(--ink-soft);">最新精選</span>' +
+                '</div>' +
+                '<button type="button" data-bm-id="' + escHtml(a.id) + '" aria-label="收藏" class="p-1.5 -mr-1 rounded-full hover:bg-[var(--accent)]" style="color:' + (isBookmarked ? 'var(--accent-soft)' : 'var(--ink-soft)') + ';">' +
+                  '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="' + (isBookmarked ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>' +
+                '</button>' +
+              '</div>' +
+              '<h2 class="font-editorial mt-2.5 text-[17px] sm:text-[19px] font-bold leading-snug tracking-tight" style="color:var(--ink-strong);">' + escHtml(a.title) + '</h2>' +
+              '<p class="mt-0.5 text-xs italic" style="color:var(--ink-soft);">' + escHtml(a.subtitle) + '</p>' +
+              '<p class="mt-2.5 text-[13px] leading-relaxed" style="color:var(--ink-body);">' + escHtml(a.summary) + '</p>' +
+              progressStrip +
+              '<div class="mt-3.5 pt-3 flex flex-wrap items-center justify-between gap-2" style="border-top:1px solid var(--line-soft);">' +
+                '<div class="flex items-center gap-2">' +
+                  '<span class="cat-avatar w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold">' + escHtml(initials) + '</span>' +
+                  '<span class="text-xs font-medium" style="color:var(--ink-strong);">' + escHtml(a.author) + '</span>' +
+                  '<span class="text-[11px]" style="color:var(--ink-soft);">· ' + escHtml(a.date) + '</span>' +
+                '</div>' +
+                statusBadge +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        return (
+          '<div class="' + tone + ' editorial-card rounded-2xl p-4 flex flex-col justify-between gap-3 cursor-pointer" data-card-id="' + escHtml(a.id) + '">' +
+            '<div>' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="cat-pill px-2 py-0.5 rounded-full text-[10px] font-medium">' + escHtml(a.category) + '</span>' +
+                '<span class="text-[11px] tabular-nums" style="color:var(--ink-soft);">' + escHtml(a.date) + '</span>' +
+              '</div>' +
+              '<h2 class="font-editorial mt-2.5 text-[15px] font-bold leading-snug tracking-tight" style="color:var(--ink-strong);">' + escHtml(a.title) + '</h2>' +
+              '<p class="mt-0.5 text-[11px] italic truncate" style="color:var(--ink-soft);">' + escHtml(a.subtitle) + '</p>' +
+              '<p class="mt-2 text-xs leading-relaxed line-clamp-3" style="color:var(--ink-soft);">' + escHtml(a.summary) + '</p>' +
+              progressStrip +
+            '</div>' +
+            '<div class="pt-2.5 flex items-center justify-between gap-2" style="border-top:1px solid var(--line-soft);">' +
+              '<div class="flex items-center gap-2 min-w-0">' +
+                '<span class="cat-avatar w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold shrink-0">' + escHtml(initials) + '</span>' +
+                '<div class="min-w-0">' +
+                  '<div class="text-[11px] font-medium truncate" style="color:var(--ink-strong);">' + escHtml(a.author) + '</div>' +
+                  '<div class="truncate">' + statusBadge + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<button type="button" data-bm-id="' + escHtml(a.id) + '" aria-label="收藏" class="p-1.5 -mr-1 rounded-full hover:bg-[var(--accent)] shrink-0" style="color:' + (isBookmarked ? 'var(--accent-soft)' : 'var(--ink-soft)') + ';">' +
+                '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="' + (isBookmarked ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>' +
+              '</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderLibrary() {
+        const totalMin = ARTICLES.reduce((acc, a) => acc + (a.readTime || 0), 0);
+        totalCountPill.textContent = ARTICLES.length + ' 篇精選 · 共約 ' + totalMin + ' 分鐘';
+        const doneCount = ARTICLES.filter(a => state.progress[a.id] && state.progress[a.id].done).length;
+        readStats.textContent = '閱讀進度 ' + doneCount + ' / ' + ARTICLES.length + ' 篇';
+        btnRelock.classList.toggle('hidden', !IS_ENCRYPTED);
+
+        const cats = getCategories();
+        categoryRail.innerHTML = cats.map(c => {
+          const active = state.category === c.name;
+          const styleStr = active
+            ? 'background:color-mix(in srgb, var(--accent-soft) 14%, var(--surface-card)); border:1px solid color-mix(in srgb, var(--accent-soft) 40%, var(--line-soft)); color:var(--accent-soft);'
+            : 'background:transparent; border:1px solid var(--line-soft); color:var(--ink-soft);';
+          return '<button type="button" data-cat="' + escHtml(c.name) + '" class="px-3 py-1 rounded-full text-[11px] font-medium transition shrink-0" style="' + styleStr + '">' +
+            escHtml(c.name) + ' <span class="opacity-70 ml-0.5">' + c.count + '</span></button>';
+        }).join('');
+
+        const lastA = state.lastReadId ? ARTICLES.find(a => a.id === state.lastReadId) : null;
+        const lastP = lastA ? state.progress[lastA.id] : null;
+        if (lastA && lastP && lastP.pct > 3 && !lastP.done && !state.search && state.category === '全部') {
+          continueBanner.classList.remove('hidden');
+          continueBanner.innerHTML =
+            '<button type="button" data-open-id="' + escHtml(lastA.id) + '" class="w-full text-left p-3.5 rounded-2xl flex items-center justify-between gap-3 active:scale-[0.99] transition" style="border:1px solid color-mix(in srgb, var(--accent-soft) 30%, var(--line-soft)); background:var(--surface-card);">' +
+              '<div class="min-w-0 flex-1">' +
+                '<div class="flex items-center gap-1.5 text-[11px] font-medium" style="color:var(--accent-soft);">' +
+                  '<span>繼續上次閱讀</span>' +
+                  '<span class="font-mono">' + lastP.pct + '%</span>' +
+                '</div>' +
+                '<div class="font-editorial text-sm font-bold truncate mt-0.5" style="color:var(--ink-strong);">' + escHtml(lastA.title) + '</div>' +
+                '<div class="w-full h-1 rounded-full mt-2 overflow-hidden" style="background:var(--accent);"><div class="h-full rounded-full" style="width:' + lastP.pct + '%; background:var(--accent-soft);"></div></div>' +
+              '</div>' +
+              '<span class="px-3 py-1.5 rounded-full text-[11px] font-semibold shrink-0" style="background:color-mix(in srgb, var(--accent-soft) 14%, var(--surface-card)); color:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent-soft) 30%, transparent);">續讀 →</span>' +
+            '</button>';
+        } else {
+          continueBanner.classList.add('hidden');
+        }
+
+        const list = getFilteredArticles();
+        if (!list.length) {
+          featuredSlot.classList.add('hidden');
+          listHeader.classList.add('hidden');
+          articleList.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+        emptyState.classList.add('hidden');
+
+        const showFeatured = state.category === '全部' && !state.search.trim() && list.length > 1;
+        if (showFeatured) {
+          featuredSlot.classList.remove('hidden');
+          featuredSlot.innerHTML = renderCard(list[0], true);
+          listHeader.classList.remove('hidden');
+          listCountLabel.textContent = (list.length - 1) + ' 篇';
+          articleList.classList.remove('mt-4');
+          articleList.innerHTML = list.slice(1).map(a => renderCard(a, false)).join('');
+        } else {
+          featuredSlot.classList.add('hidden');
+          listHeader.classList.add('hidden');
+          articleList.classList.add('mt-4');
+          articleList.innerHTML = list.map(a => renderCard(a, false)).join('');
+        }
+      }
+
+      // 8. Render Reader View + Hash Routing (enables mobile swipe-back!)
+      let currentToc = [];
+      let activeTocId = null;
+
+      function setRouteHash(hash) {
+        try {
+          if (location.hash !== hash) {
+            if (hash) {
+              history.pushState(null, '', hash);
+            } else {
+              history.pushState(null, '', location.pathname + location.search);
+            }
+          }
+        } catch (_) {}
+      }
+
+      function openArticle(id, skipRestore, fromHash) {
+        const idx = ARTICLES.findIndex(a => a.id === id);
+        if (idx === -1) return;
+        const a = ARTICLES[idx];
+
+        if (state.view === 'library') state.libraryScrollY = window.scrollY || 0;
+        state.view = 'reader';
+        state.activeId = id;
+        state.lastReadId = id;
+        persist();
+
+        if (!fromHash) setRouteHash('#post/' + encodeURIComponent(id));
+        document.title = a.title + ' · 深度譯文誌';
+
+        viewLock.classList.add('hidden');
+        viewLibrary.classList.add('hidden');
+        viewReader.classList.remove('hidden');
+        progressTrack.classList.remove('hidden');
+
+        readerStickyTitle.textContent = a.title;
+        readerStickyTitle.style.opacity = '0';
+        updateBookmarkIcon();
+
+        const tone = getCategoryTone(a.category);
+        const initials = a.author.split(/\s+/).map(s => s[0]).join('').slice(0, 2).toUpperCase();
+
+        readerHero.className = tone + ' pb-6 mb-7';
+        readerHero.style.borderBottom = '1px solid var(--line-soft)';
+        readerHero.innerHTML =
+          '<div class="flex flex-wrap items-center gap-2 text-[11px]">' +
+            '<span class="cat-pill px-2 py-0.5 rounded-full font-medium">' + escHtml(a.category) + '</span>' +
+            (a.tags || []).slice(0, 3).map(t => '<span style="color:var(--ink-soft);">#' + escHtml(t) + '</span>').join('') +
+          '</div>' +
+          '<h1 class="font-editorial mt-3.5 text-[21px] sm:text-[26px] font-bold leading-[1.35] tracking-tight" style="color:var(--ink-strong);">' + escHtml(a.title) + '</h1>' +
+          '<p class="mt-1.5 text-xs sm:text-[13px] italic leading-relaxed" style="color:var(--ink-soft);">' + escHtml(a.subtitle) + '</p>' +
+          (a.summary
+            ? '<div class="mt-4 p-3.5 rounded-xl text-xs leading-relaxed" style="border:1px solid var(--line-soft); background:var(--surface-card); color:var(--ink-body);">' +
+                '<span class="inline-block text-[10px] font-semibold tracking-[0.12em] uppercase mb-1" style="color:var(--accent-soft);">文章摘要</span><br/>' +
+                escHtml(a.summary) +
+              '</div>'
+            : '') +
+          '<div class="mt-4 flex flex-wrap items-center justify-between gap-3">' +
+            '<div class="flex items-center gap-2.5">' +
+              '<div class="cat-avatar w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-bold">' + escHtml(initials) + '</div>' +
+              '<div class="text-[11px] leading-snug">' +
+                '<div class="font-semibold" style="color:var(--ink-strong);">' + escHtml(a.author) + ' <span style="color:var(--ink-soft); font-weight:400;">' + escHtml(a.handle) + '</span></div>' +
+                '<div class="mt-0.5" style="color:var(--ink-soft);">' + escHtml(a.date) + ' · 約 ' + a.readTime + ' 分鐘 · ' + formatCharCount(a.body) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<a href="' + escHtml(a.sourceUrl) + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-full text-[11px] font-medium transition" style="border:1px solid var(--line-soft); background:var(--surface-card); color:var(--ink-body);">X 原文 ↗</a>' +
+          '</div>';
+
+        const rendered = renderMarkdown(a.body);
+        readerBody.innerHTML = rendered.html;
+        currentToc = rendered.toc;
+        activeTocId = currentToc.length ? currentToc[0].id : null;
+        renderToc();
+        renderReaderFooter(idx);
+        applyPrefs();
+
+        const saved = state.progress[id];
+        if (!skipRestore && saved && saved.y > 120 && !saved.done) {
+          requestAnimationFrame(() => window.scrollTo(0, saved.y));
+        } else {
+          window.scrollTo(0, 0);
+        }
+        updateReadingProgress();
+      }
+
+      function renderToc() {
+        tocSubtitle.textContent = currentToc.length ? '共 ' + currentToc.length + ' 個章節 · 點擊快速跳轉' : '本篇無子章節';
+        if (!currentToc.length) {
+          tocList.innerHTML = '<p class="text-xs p-3" style="color:var(--ink-soft);">本篇文章無子章節。</p>';
+          return;
+        }
+        tocList.innerHTML = currentToc.map(item => {
+          const pad = item.level === 1 ? 'pl-3 font-semibold' : item.level === 2 ? 'pl-5' : 'pl-7 opacity-80';
+          const act = item.id === activeTocId ? ' toc-item-active' : '';
+          return '<button type="button" data-toc-id="' + item.id + '" class="w-full text-left py-2 pr-3 rounded-xl hover:bg-[var(--accent)] transition truncate ' + pad + act + '">' + escHtml(item.text) + '</button>';
+        }).join('');
+      }
+
+      function updateActiveToc() {
+        if (!currentToc.length) return;
+        let current = currentToc[0].id;
+        for (let i = 0; i < currentToc.length; i++) {
+          const el = document.getElementById(currentToc[i].id);
+          if (el && el.getBoundingClientRect().top <= 105) {
+            current = currentToc[i].id;
+          } else {
+            break;
+          }
+        }
+        if (current !== activeTocId) {
+          activeTocId = current;
+          tocList.querySelectorAll('[data-toc-id]').forEach(btn => {
+            btn.classList.toggle('toc-item-active', btn.getAttribute('data-toc-id') === activeTocId);
+          });
+        }
+      }
+
+      function renderReaderFooter(idx) {
+        const a = ARTICLES[idx];
+        const prev = idx > 0 ? ARTICLES[idx - 1] : null;
+        const next = idx < ARTICLES.length - 1 ? ARTICLES[idx + 1] : null;
+        const isDone = !!(state.progress[a.id] && state.progress[a.id].done);
+
+        let navHtml = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">';
+        if (prev) {
+          navHtml += '<button type="button" data-nav-id="' + escHtml(prev.id) + '" class="editorial-card text-left p-3.5 rounded-2xl">' +
+            '<div class="text-[11px]" style="color:var(--ink-soft);">← 上一篇</div>' +
+            '<div class="font-editorial text-xs sm:text-sm font-bold mt-1 line-clamp-2" style="color:var(--ink-strong);">' + escHtml(prev.title) + '</div></button>';
+        } else {
+          navHtml += '<div></div>';
+        }
+        if (next) {
+          navHtml += '<button type="button" data-nav-id="' + escHtml(next.id) + '" class="editorial-card text-left sm:text-right p-3.5 rounded-2xl">' +
+            '<div class="text-[11px]" style="color:var(--ink-soft);">下一篇 →</div>' +
+            '<div class="font-editorial text-xs sm:text-sm font-bold mt-1 line-clamp-2" style="color:var(--ink-strong);">' + escHtml(next.title) + '</div></button>';
+        }
+        navHtml += '</div>';
+
+        const doneStyle = isDone
+          ? 'background:color-mix(in srgb, var(--accent-soft) 14%, var(--surface-card)); color:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent-soft) 40%, transparent);'
+          : 'background:var(--surface-card); color:var(--ink-body); border:1px solid var(--line-soft);';
+
+        readerFooter.innerHTML =
+          '<div class="flex flex-wrap items-center justify-between gap-2">' +
+            '<button id="btn-mark-done" type="button" class="px-3.5 py-2 rounded-full text-xs font-semibold transition active:scale-95" style="' + doneStyle + '">' +
+              (isDone ? '✓ 已標記讀完' : '標記為已讀完') +
+            '</button>' +
+            '<button id="btn-scroll-top" type="button" class="px-3.5 py-2 rounded-full text-xs font-medium transition" style="border:1px solid var(--line-soft); background:var(--surface-card); color:var(--ink-soft);">回到頂部 ↑</button>' +
+          '</div>' + navHtml;
+      }
+
+      function updateBookmarkIcon() {
+        const isBm = state.activeId && !!state.bookmarks[state.activeId];
+        btnBookmark.style.color = isBm ? 'var(--accent-soft)' : 'var(--ink-soft)';
+        iconBookmark.setAttribute('fill', isBm ? 'currentColor' : 'none');
+      }
+
+      function goBackToLibrary(fromHash) {
+        closeSheets();
+        state.view = 'library';
+        state.activeId = null;
+        if (!fromHash) setRouteHash('');
+        document.title = '深度譯文誌 · Reading Digest';
+        viewLock.classList.add('hidden');
+        viewReader.classList.add('hidden');
+        progressTrack.classList.add('hidden');
+        btnFloatTop.classList.add('hidden');
+        viewLibrary.classList.remove('hidden');
+        renderLibrary();
+        requestAnimationFrame(() => window.scrollTo(0, state.libraryScrollY || 0));
+      }
+
+      function syncRouteFromHash() {
+        if (!ARTICLES.length) return;
+        const m = (location.hash || '').match(/^#post\/(.+)$/);
+        if (m) {
+          const targetId = decodeURIComponent(m[1]);
+          if (ARTICLES.some(a => a.id === targetId)) {
+            if (state.activeId !== targetId || state.view !== 'reader') {
+              openArticle(targetId, false, true);
+            }
+            return;
+          }
+        }
+        if (state.view !== 'library' || viewLibrary.classList.contains('hidden')) {
+          goBackToLibrary(true);
+        }
+      }
+
+      window.addEventListener('hashchange', syncRouteFromHash);
+      window.addEventListener('popstate', syncRouteFromHash);
+
+      function openSheet(which) {
+        if (which === 'toc') updateActiveToc();
+        sheetBackdrop.classList.remove('hidden');
+        tocSheet.classList.toggle('hidden', which !== 'toc');
+        settingsSheet.classList.toggle('hidden', which !== 'settings');
+      }
+      function closeSheets() {
+        sheetBackdrop.classList.add('hidden');
+        tocSheet.classList.add('hidden');
+        settingsSheet.classList.add('hidden');
+      }
+
+      let scrollTimer = null;
+      function updateReadingProgress() {
+        if (state.view !== 'reader' || !state.activeId) return;
+        const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const y = window.scrollY || 0;
+        const pct = Math.min(100, Math.max(0, Math.round((y / docH) * 100)));
+        progressBar.style.width = pct + '%';
+        readerPctPill.textContent = pct + '%';
+        readerStickyTitle.style.opacity = y > 160 ? '1' : '0';
+        btnFloatTop.classList.toggle('hidden', y < 600);
+        updateActiveToc();
+
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+          const prev = state.progress[state.activeId] || {};
+          state.progress[state.activeId] = {
+            pct,
+            y,
+            done: prev.done || pct >= 96,
+            updatedAt: Date.now()
+          };
+          persist();
+        }, 250);
+      }
+
+      window.addEventListener('scroll', updateReadingProgress, { passive: true });
+
+      // 9. Lock / Unlock Flow
+      async function tryUnlock(passphrase, silent) {
+        if (!passphrase) return false;
+        btnUnlock.disabled = true;
+        btnUnlock.textContent = '解鎖中...';
+        lockError.classList.add('hidden');
+        try {
+          const unlocked = await decryptEnvelope(RAW_PAYLOAD, passphrase);
+          ARTICLES = unlocked;
+          if (lockRemember.checked) setSavedPass(passphrase);
+          viewLock.classList.add('hidden');
+          syncRouteFromHash();
+          return true;
+        } catch (err) {
+          if (!silent) {
+            lockError.textContent = err && err.message === 'CRYPTO_UNAVAILABLE'
+              ? '請透過 HTTPS 網址開啟以啟用瀏覽器加密解鎖。'
+              : '通行碼不正確，請再試一次。';
+            lockError.classList.remove('hidden');
+          }
+          setSavedPass('');
+          return false;
+        } finally {
+          btnUnlock.disabled = false;
+          btnUnlock.textContent = '解鎖閱讀';
+        }
+      }
+
+      lockForm.addEventListener('submit', e => {
+        e.preventDefault();
+        tryUnlock(lockInput.value.trim(), false);
+      });
+
+      btnTogglePw.addEventListener('click', () => {
+        lockInput.type = lockInput.type === 'password' ? 'text' : 'password';
+      });
+
+      btnRelock.addEventListener('click', () => {
+        setSavedPass('');
+        ARTICLES = [];
+        lockInput.value = '';
+        viewLibrary.classList.add('hidden');
+        viewReader.classList.add('hidden');
+        progressTrack.classList.add('hidden');
+        viewLock.classList.remove('hidden');
+        lockInput.focus();
+      });
+
+      // 10. UI Events
+      document.getElementById('btn-toggle-search').addEventListener('click', () => {
+        searchBoxWrap.classList.toggle('hidden');
+        if (!searchBoxWrap.classList.contains('hidden')) searchInput.focus();
+      });
+
+      searchInput.addEventListener('input', () => {
+        state.search = searchInput.value;
+        btnClearSearch.classList.toggle('hidden', !state.search);
+        renderLibrary();
+      });
+
+      btnClearSearch.addEventListener('click', () => {
+        state.search = '';
+        searchInput.value = '';
+        btnClearSearch.classList.add('hidden');
+        renderLibrary();
+      });
+
+      document.getElementById('btn-reset-filters').addEventListener('click', () => {
+        state.category = '全部';
+        state.search = '';
+        searchInput.value = '';
+        btnClearSearch.classList.add('hidden');
+        renderLibrary();
+      });
+
+      categoryRail.addEventListener('click', e => {
+        const btn = e.target.closest('[data-cat]');
+        if (!btn) return;
+        state.category = btn.getAttribute('data-cat');
+        renderLibrary();
+      });
+
+      continueBanner.addEventListener('click', e => {
+        const btn = e.target.closest('[data-open-id]');
+        if (btn) openArticle(btn.getAttribute('data-open-id'));
+      });
+
+      function handleCardContainerClick(e) {
+        const bmBtn = e.target.closest('[data-bm-id]');
+        if (bmBtn) {
+          e.stopPropagation();
+          const id = bmBtn.getAttribute('data-bm-id');
+          state.bookmarks[id] = !state.bookmarks[id];
+          persist();
+          renderLibrary();
+          return;
+        }
+        const card = e.target.closest('[data-card-id]');
+        if (card) openArticle(card.getAttribute('data-card-id'));
+      }
+      featuredSlot.addEventListener('click', handleCardContainerClick);
+      articleList.addEventListener('click', handleCardContainerClick);
+
+      document.getElementById('btn-back').addEventListener('click', () => goBackToLibrary(false));
+      document.getElementById('btn-toc').addEventListener('click', () => openSheet('toc'));
+      document.getElementById('btn-reader-settings').addEventListener('click', () => openSheet('settings'));
+      document.getElementById('btn-lib-settings').addEventListener('click', () => openSheet('settings'));
+      document.getElementById('btn-close-toc').addEventListener('click', closeSheets);
+      document.getElementById('btn-close-settings').addEventListener('click', closeSheets);
+      sheetBackdrop.addEventListener('click', closeSheets);
+      btnFloatTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      btnBookmark.addEventListener('click', () => {
+        if (!state.activeId) return;
+        state.bookmarks[state.activeId] = !state.bookmarks[state.activeId];
+        persist();
+        updateBookmarkIcon();
+      });
+
+      tocList.addEventListener('click', e => {
+        const btn = e.target.closest('[data-toc-id]');
+        if (!btn) return;
+        const target = document.getElementById(btn.getAttribute('data-toc-id'));
+        closeSheets();
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      settingsSheet.addEventListener('click', e => {
+        const bSize = e.target.closest('[data-set-size]');
+        if (bSize) { state.prefs.size = Number(bSize.getAttribute('data-set-size')); applyPrefs(); persist(); return; }
+        const bFont = e.target.closest('[data-set-font]');
+        if (bFont) { state.prefs.font = bFont.getAttribute('data-set-font'); applyPrefs(); persist(); return; }
+        const bLh = e.target.closest('[data-set-lh]');
+        if (bLh) { state.prefs.lh = Number(bLh.getAttribute('data-set-lh')); applyPrefs(); persist(); return; }
+        const bPaper = e.target.closest('[data-set-paper]');
+        if (bPaper) { state.prefs.paper = bPaper.getAttribute('data-set-paper'); applyPrefs(); persist(); return; }
+      });
+
+      readerBody.addEventListener('click', e => {
+        const copyBtn = e.target.closest('.copy-code-btn');
+        if (!copyBtn) return;
+        const el = document.getElementById(copyBtn.getAttribute('data-copy-target'));
+        if (!el) return;
+        const txt = el.textContent;
+        const markCopied = () => {
+          copyBtn.textContent = '✓ 已複製';
+          setTimeout(() => { copyBtn.textContent = '複製'; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(markCopied).catch(() => {});
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = txt;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); markCopied(); } catch (_) {}
+          document.body.removeChild(ta);
+        }
+      });
+
+      readerFooter.addEventListener('click', e => {
+        const navBtn = e.target.closest('[data-nav-id]');
+        if (navBtn) { openArticle(navBtn.getAttribute('data-nav-id'), true); return; }
+        if (e.target.closest('#btn-scroll-top')) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+        if (e.target.closest('#btn-mark-done') && state.activeId) {
+          const prev = state.progress[state.activeId] || { pct: 100, y: 0 };
+          state.progress[state.activeId] = Object.assign({}, prev, { done: !prev.done, updatedAt: Date.now() });
+          persist();
+          const idx = ARTICLES.findIndex(a => a.id === state.activeId);
+          if (idx !== -1) renderReaderFooter(idx);
+        }
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeSheets();
+      });
+
+      // 11. Boot
+      applyPrefs();
+      if (IS_ENCRYPTED) {
+        const savedPass = getSavedPass();
+        if (savedPass) {
+          tryUnlock(savedPass, true).then(ok => {
+            if (!ok) viewLock.classList.remove('hidden');
+          });
+        } else {
+          viewLock.classList.remove('hidden');
+        }
+      } else {
+        syncRouteFromHash();
+      }
+    })();
+  </script>
+</body>
+</html>
