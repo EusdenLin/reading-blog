@@ -1,0 +1,17 @@
+{
+  "name": "深度譯文誌 · Reading Digest",
+  "short_name": "深度譯文誌",
+  "description": "私人繁體中文長文譯文閱讀器",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f1ec",
+  "theme_color": "#f3f1ec",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
