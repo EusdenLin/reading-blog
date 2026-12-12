@@ -187,7 +187,34 @@
       animation: slideUp 0.18s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* Refined, Soft-Contrast CJK Reader Typography */
+    /* Refined, Soft-Contrast CJK Reader Typography (responsive auto-scaling for desktop viewing distance) */
+    .reader-article-shell {
+      width: 100%;
+      max-width: 100%;
+    }
+    @media (min-width: 640px) {
+      .reader-article-shell {
+        max-width: min(100%, var(--reader-width-tablet, 700px));
+      }
+    }
+    @media (min-width: 1024px) {
+      .reader-article-shell {
+        max-width: min(100%, var(--reader-width-desktop, 820px));
+      }
+    }
+    #app[data-width="narrow"] {
+      --reader-width-tablet: 640px;
+      --reader-width-desktop: 680px;
+    }
+    #app[data-width="comfort"] {
+      --reader-width-tablet: 720px;
+      --reader-width-desktop: 820px;
+    }
+    #app[data-width="wide"] {
+      --reader-width-tablet: 760px;
+      --reader-width-desktop: 980px;
+    }
+
     .prose-reader {
       font-size: var(--reader-font-size, 14.5px);
       line-height: var(--reader-line-height, 1.92);
@@ -195,6 +222,12 @@
       color: var(--ink-body);
       word-break: break-word;
       overflow-wrap: anywhere;
+    }
+    @media (min-width: 1024px) {
+      .prose-reader {
+        font-size: calc(var(--reader-font-size, 14.5px) + 1px);
+        line-height: calc(var(--reader-line-height, 1.92) + 0.04);
+      }
     }
     .prose-reader h1 {
       font-family: "Newsreader", "New York", "Iowan Old Style", Georgia, "Noto Serif TC", "Songti TC", "Hiragino Mincho ProN", "Noto Serif CJK TC", "PingFang TC", "Microsoft JhengHei UI", serif;
@@ -451,7 +484,7 @@
   </style>
 </head>
 <body class="bg-[var(--background)] antialiased m-0 p-0">
-  <div id="app" data-paper="auto" class="min-h-screen bg-[var(--background)] transition-colors duration-200">
+  <div id="app" data-paper="auto" data-width="comfort" class="min-h-screen bg-[var(--background)] transition-colors duration-200">
     <!-- Ultra-thin Reading Progress Hairline -->
     <div id="progress-track" class="fixed top-0 left-0 right-0 h-[2.5px] z-50 bg-transparent hidden pointer-events-none">
       <div id="progress-bar" class="h-full transition-[width] duration-100 rounded-r-full" style="width:0%; background:var(--accent-soft);"></div>
@@ -497,9 +530,9 @@
     </div>
 
     <!-- ==================== LIBRARY VIEW ==================== -->
-    <div id="view-library" class="hidden max-w-3xl mx-auto px-4 sm:px-6 pb-20">
+    <div id="view-library" class="hidden max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
       <!-- Quiet Editorial Masthead -->
-      <header class="sticky top-0 z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 pt-3 pb-2.5 bg-[var(--background)]/92 backdrop-blur-md" style="border-bottom: 1px solid var(--line-soft);">
+      <header class="sticky top-0 z-30 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 pt-3 pb-2.5 bg-[var(--background)]/92 backdrop-blur-md" style="border-bottom: 1px solid var(--line-soft);">
         <div class="flex items-center justify-between gap-3">
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
@@ -557,7 +590,7 @@
       </div>
 
       <!-- Article Grid -->
-      <main id="article-list" class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3.5"></main>
+      <main id="article-list" class="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 lg:gap-4"></main>
 
       <!-- Empty State -->
       <div id="empty-state" class="hidden py-16 text-center">
@@ -603,11 +636,19 @@
         </div>
       </nav>
 
-      <article class="max-w-[640px] mx-auto px-5 sm:px-7 pt-6 sm:pt-9 pb-24">
-        <header id="reader-hero" class="pb-6 mb-7" style="border-bottom:1px solid var(--line-soft);"></header>
-        <div id="reader-body" class="prose-reader font-reader-serif"></div>
-        <div id="reader-footer" class="mt-12 pt-6 space-y-5" style="border-top:1px solid var(--line-soft);"></div>
-      </article>
+      <div class="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-10 pt-6 sm:pt-10 pb-24 flex justify-center items-start gap-10">
+        <article class="reader-article-shell min-w-0">
+          <header id="reader-hero" class="pb-6 mb-7" style="border-bottom:1px solid var(--line-soft);"></header>
+          <div id="reader-body" class="prose-reader font-reader-serif"></div>
+          <div id="reader-footer" class="mt-12 pt-6 space-y-5" style="border-top:1px solid var(--line-soft);"></div>
+        </article>
+
+        <!-- Quiet Sticky Side TOC on Wide Desktop Screens (xl+) -->
+        <aside id="desktop-toc-rail" class="hidden xl:block w-[210px] shrink-0 sticky top-20 max-h-[calc(100vh-6.5rem)] overflow-y-auto no-scrollbar pl-4" style="border-left:1px solid var(--line-soft);">
+          <div class="text-[10px] font-semibold tracking-[0.16em] uppercase mb-2.5" style="color:var(--ink-soft);">本文目錄</div>
+          <div id="desktop-toc-list" class="space-y-0.5 text-[11.5px] leading-snug"></div>
+        </aside>
+      </div>
 
       <button id="btn-float-top" type="button" aria-label="回到頂部"
         class="hidden fixed bottom-5 right-4 sm:right-6 z-30 w-9 h-9 rounded-full backdrop-blur shadow-md flex items-center justify-center active:scale-90 transition"
@@ -675,6 +716,15 @@
           <button data-set-lh="1.75" class="pref-btn py-1.5 rounded-xl border text-xs font-medium transition">緊湊</button>
           <button data-set-lh="1.92" class="pref-btn py-1.5 rounded-xl border text-xs font-medium transition">舒適</button>
           <button data-set-lh="2.12" class="pref-btn py-1.5 rounded-xl border text-xs font-medium transition">寬鬆</button>
+        </div>
+      </div>
+
+      <div class="hidden sm:block space-y-1.5">
+        <div class="text-[11px]" style="color:var(--ink-soft);">電腦版文章寬度</div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button data-set-width="narrow" class="pref-btn py-1.5 rounded-xl border text-xs font-medium transition">精巧</button>
+          <button data-set-width="comfort" class="pref-btn py-1.5 rounded-xl border text-xs font-medium transition">舒適</button>
+          <button data-set-width="wide" class="pref-btn py-1.5 rounded-xl border text-xs font-medium transition">寬幅</button>
         </div>
       </div>
 
@@ -822,7 +872,7 @@
         category: '全部',
         search: '',
         libraryScrollY: 0,
-        prefs: Object.assign({ size: 14.5, font: 'serif', lh: 1.92, paper: 'auto' }, persisted.prefs || {}),
+        prefs: Object.assign({ size: 14.5, font: 'serif', lh: 1.92, paper: 'auto', width: 'comfort' }, persisted.prefs || {}),
         bookmarks: persisted.bookmarks || {},
         progress: persisted.progress || {},
         lastReadId: persisted.lastReadId || null
@@ -874,12 +924,15 @@
       const sheetBackdrop = document.getElementById('sheet-backdrop');
       const tocSheet = document.getElementById('toc-sheet');
       const tocList = document.getElementById('toc-list');
+      const desktopTocRail = document.getElementById('desktop-toc-rail');
+      const desktopTocList = document.getElementById('desktop-toc-list');
       const tocSubtitle = document.getElementById('toc-subtitle');
       const settingsSheet = document.getElementById('settings-sheet');
       const lblFontSize = document.getElementById('lbl-font-size');
 
       function applyPrefs() {
         appEl.setAttribute('data-paper', state.prefs.paper);
+        appEl.setAttribute('data-width', state.prefs.width || 'comfort');
         readerBody.style.setProperty('--reader-font-size', state.prefs.size + 'px');
         readerBody.style.setProperty('--reader-line-height', String(state.prefs.lh));
         readerBody.classList.remove('font-reader-sans', 'font-reader-serif', 'font-reader-rounded');
@@ -899,6 +952,7 @@
         stylePref('[data-set-font]', b => b.getAttribute('data-set-font') === state.prefs.font);
         stylePref('[data-set-lh]', b => Math.abs(Number(b.getAttribute('data-set-lh')) - Number(state.prefs.lh)) < 0.06);
         stylePref('[data-set-paper]', b => b.getAttribute('data-set-paper') === state.prefs.paper);
+        stylePref('[data-set-width]', b => b.getAttribute('data-set-width') === (state.prefs.width || 'comfort'));
       }
 
       // 6. Markdown + Editorial Components Renderer
@@ -1428,13 +1482,22 @@
         tocSubtitle.textContent = currentToc.length ? '共 ' + currentToc.length + ' 個章節 · 點擊快速跳轉' : '本篇無子章節';
         if (!currentToc.length) {
           tocList.innerHTML = '<p class="text-xs p-3" style="color:var(--ink-soft);">本篇文章無子章節。</p>';
+          if (desktopTocRail) desktopTocRail.classList.add('xl:hidden');
           return;
         }
+        if (desktopTocRail) desktopTocRail.classList.remove('xl:hidden');
         tocList.innerHTML = currentToc.map(item => {
           const pad = item.level === 1 ? 'pl-3 font-semibold' : item.level === 2 ? 'pl-5' : 'pl-7 opacity-80';
           const act = item.id === activeTocId ? ' toc-item-active' : '';
           return '<button type="button" data-toc-id="' + item.id + '" class="w-full text-left py-2 pr-3 rounded-xl hover:bg-[var(--accent)] transition truncate ' + pad + act + '">' + escHtml(item.text) + '</button>';
         }).join('');
+        if (desktopTocList) {
+          desktopTocList.innerHTML = currentToc.map(item => {
+            const pad = item.level === 1 ? 'pl-2 font-medium' : item.level === 2 ? 'pl-3.5' : 'pl-5 opacity-75';
+            const act = item.id === activeTocId ? ' toc-item-active' : '';
+            return '<button type="button" data-toc-id="' + item.id + '" class="w-full text-left py-1.5 pr-2 rounded-lg hover:bg-[var(--accent)] transition truncate ' + pad + act + '" style="' + (act ? '' : 'color:var(--ink-soft);') + '">' + escHtml(item.text) + '</button>';
+          }).join('');
+        }
       }
 
       function updateActiveToc() {
@@ -1450,8 +1513,13 @@
         }
         if (current !== activeTocId) {
           activeTocId = current;
-          tocList.querySelectorAll('[data-toc-id]').forEach(btn => {
-            btn.classList.toggle('toc-item-active', btn.getAttribute('data-toc-id') === activeTocId);
+          [tocList, desktopTocList].forEach(container => {
+            if (!container) return;
+            container.querySelectorAll('[data-toc-id]').forEach(btn => {
+              const isAct = btn.getAttribute('data-toc-id') === activeTocId;
+              btn.classList.toggle('toc-item-active', isAct);
+              if (container === desktopTocList) btn.style.color = isAct ? '' : 'var(--ink-soft)';
+            });
           });
         }
       }
@@ -1689,13 +1757,15 @@
         updateBookmarkIcon();
       });
 
-      tocList.addEventListener('click', e => {
+      function handleTocClick(e) {
         const btn = e.target.closest('[data-toc-id]');
         if (!btn) return;
         const target = document.getElementById(btn.getAttribute('data-toc-id'));
         closeSheets();
         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
+      }
+      tocList.addEventListener('click', handleTocClick);
+      if (desktopTocList) desktopTocList.addEventListener('click', handleTocClick);
 
       settingsSheet.addEventListener('click', e => {
         const bSize = e.target.closest('[data-set-size]');
@@ -1706,6 +1776,8 @@
         if (bLh) { state.prefs.lh = Number(bLh.getAttribute('data-set-lh')); applyPrefs(); persist(); return; }
         const bPaper = e.target.closest('[data-set-paper]');
         if (bPaper) { state.prefs.paper = bPaper.getAttribute('data-set-paper'); applyPrefs(); persist(); return; }
+        const bWidth = e.target.closest('[data-set-width]');
+        if (bWidth) { state.prefs.width = bWidth.getAttribute('data-set-width'); applyPrefs(); persist(); return; }
       });
 
       readerBody.addEventListener('click', e => {
