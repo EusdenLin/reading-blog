@@ -1,4 +1,5 @@
 import os
+import re
 import json
 import argparse
 import subprocess
@@ -93,6 +94,9 @@ def parse_frontmatter(text: str):
 
 def load_articles():
     articles = []
+    seen_ids = {}
+    seen_sources = {}
+    seen_titles = {}
     for md_path in sorted(POSTS_DIR.glob("*.md")):
         raw = md_path.read_text(encoding="utf-8")
         meta, body = parse_frontmatter(raw)
@@ -111,6 +115,25 @@ def load_articles():
         if "readTime" not in meta:
             meta["readTime"] = max(1, round(len(body) / 450))
         meta["body"] = body
+
+        art_id = meta["id"]
+        if art_id in seen_ids:
+            raise ValueError(f"Duplicate article id '{art_id}' in {md_path.name} and {seen_ids[art_id]}")
+        seen_ids[art_id] = md_path.name
+
+        norm_title = meta["title"].strip().lower()
+        if norm_title in seen_titles:
+            raise ValueError(f"Duplicate article title '{meta['title']}' in {md_path.name} and {seen_titles[norm_title]}")
+        seen_titles[norm_title] = md_path.name
+
+        src = meta.get("sourceUrl", "").strip()
+        if src:
+            m_status = re.search(r"/status/(\d+)", src)
+            src_key = f"x:{m_status.group(1)}" if m_status else src.split("?")[0].rstrip("/").lower()
+            if src_key in seen_sources:
+                raise ValueError(f"Duplicate article source '{src_key}' in {md_path.name} and {seen_sources[src_key]}")
+            seen_sources[src_key] = md_path.name
+
         articles.append(meta)
 
     articles.sort(key=lambda a: (a.get("date", ""), a.get("id", "")), reverse=True)
